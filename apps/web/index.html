@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Level Up — небольшая подборка игр для тех, кто любит открывать новые миры.">
+  <title>Level Up — игры, в которые хочется вернуться</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="logo" href="#top" aria-label="Level Up — наверх"><span class="logo-mark">✳</span> LEVEL<span>UP</span></a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="#games">Игры</a>
+        <a href="#about">О проекте</a>
+      </nav>
+      <a class="header-favorites" href="#games">Избранное <span id="favorite-count" aria-live="polite">0</span></a>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> ТВОЯ СЛЕДУЮЩАЯ ИГРА ЗДЕСЬ</span>
+          <h1 id="hero-title">Новые миры.<br><em>Новые истории.</em></h1>
+          <p>Небольшая коллекция игр для больших впечатлений. Выбирай настроение, находи любимое и отправляйся навстречу приключениям.</p>
+          <a class="primary-button" href="#games">Смотреть игры <span aria-hidden="true">↗</span></a>
+          <div class="hero-note"><span class="note-line"></span> ИГРАЙ В СВОЁМ РИТМЕ</div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-orbit orbit-one"></div>
+          <div class="visual-orbit orbit-two"></div>
+          <div class="visual-star star-one">✦</div>
+          <div class="visual-star star-two">✳</div>
+          <div class="visual-card back-card"><span>EXPLORE<br>MORE</span></div>
+          <div class="visual-card front-card">
+            <span class="card-topline">LEVEL UP / 01</span>
+            <span class="visual-moon"></span>
+            <span class="visual-mountain mountain-back"></span>
+            <span class="visual-mountain mountain-front"></span>
+            <strong>PLAY<br>YOUR<br>STORY<span>.</span></strong>
+            <span class="card-bottomline">PRESS START →</span>
+          </div>
+          <div class="visual-badge">01 / 04<br><small>ИГРЫ СЕЗОНА</small></div>
+        </div>
+      </section>
+
+      <section class="games-section" id="games" aria-labelledby="games-title">
+        <div class="section-heading">
+          <div><span class="section-kicker">ВЫБИРАЙ И ИГРАЙ</span><h2 id="games-title">Игры на любой вечер<span>.</span></h2></div>
+          <p>От тихих загадок до невероятных путешествий.</p>
+        </div>
+
+        <div class="filters" role="group" aria-label="Фильтр по жанру">
+          <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">Все игры</button>
+          <button class="filter-button" type="button" data-filter="adventure" aria-pressed="false">Приключения</button>
+          <button class="filter-button" type="button" data-filter="strategy" aria-pressed="false">Стратегии</button>
+          <button class="filter-button" type="button" data-filter="puzzle" aria-pressed="false">Головоломки</button>
+        </div>
+
+        <div class="game-grid">
+          <article class="game-card" data-genre="adventure" data-game="starlight">
+            <div class="game-art art-starlight"><span class="art-symbol">✺</span><span class="art-title">STAR<br>LIGHT</span><span class="art-detail">BEYOND THE SKY</span></div>
+            <div class="game-info"><div><span class="game-genre">ПРИКЛЮЧЕНИЕ</span><h3>Starlight</h3><p>Путешествие сквозь звёзды и забытые города.</p></div><button class="favorite-button" type="button" aria-label="Добавить Starlight в избранное" aria-pressed="false" title="Добавить в избранное">♡</button></div>
+          </article>
+          <article class="game-card" data-genre="strategy" data-game="tiny-kingdom">
+            <div class="game-art art-kingdom"><span class="art-symbol">♜</span><span class="art-title">TINY<br>KINGDOM</span><span class="art-detail">BUILD YOUR WORLD</span></div>
+            <div class="game-info"><div><span class="game-genre">СТРАТЕГИЯ</span><h3>Tiny Kingdom</h3><p>Построй королевство и придумай свои правила.</p></div><button class="favorite-button" type="button" aria-label="Добавить Tiny Kingdom в избранное" aria-pressed="false" title="Добавить в избранное">♡</button></div>
+          </article>
+          <article class="game-card" data-genre="puzzle" data-game="dream-loop">
+            <div class="game-art art-dream"><span class="art-symbol">◈</span><span class="art-title">DREAM<br>LOOP</span><span class="art-detail">THINK DIFFERENTLY</span></div>
+            <div class="game-info"><div><span class="game-genre">ГОЛОВОЛОМКА</span><h3>Dream Loop</h3><p>Найди выход из мира, где всё меняется.</p></div><button class="favorite-button" type="button" aria-label="Добавить Dream Loop в избранное" aria-pressed="false" title="Добавить в избранное">♡</button></div>
+          </article>
+          <article class="game-card" data-genre="adventure" data-game="wild-trails">
+            <div class="game-art art-trails"><span class="art-symbol">✳</span><span class="art-title">WILD<br>TRAILS</span><span class="art-detail">FOLLOW THE UNKNOWN</span></div>
+            <div class="game-info"><div><span class="game-genre">ПРИКЛЮЧЕНИЕ</span><h3>Wild Trails</h3><p>Тропы, тайны и целый мир за горизонтом.</p></div><button class="favorite-button" type="button" aria-label="Добавить Wild Trails в избранное" aria-pressed="false" title="Добавить в избранное">♡</button></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="about-section" id="about" aria-labelledby="about-title">
+        <div><span class="section-kicker">НАШ ПОДХОД</span><h2 id="about-title">Игры делают<br>вечера ярче<span>.</span></h2></div>
+        <p>Level Up — учебный проект о любви к интересным играм. Здесь можно быстро выбрать жанр и сохранить понравившиеся игры в избранное, чтобы вернуться к ним позже.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer"><a class="logo" href="#top"><span class="logo-mark">✳</span> LEVEL<span>UP</span></a><span>Учебный проект · Лабораторная работа № 4</span><a href="#top">Наверх ↑</a></footer>
+  </div>
+
+</body>
+</html>
