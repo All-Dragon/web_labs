@@ -1,4 +1,5 @@
 const express = require('express');
+const { Op } = require('sequelize');
 const path = require('path');
 const { sequelize, Game } = require('./src/database');
 
@@ -29,6 +30,30 @@ function gameInput(body = {}) {
 app.get('/', (req, res) => res.sendFile(path.join(webDirectory, 'index.html')));
 app.get('/style.css', (req, res) => res.sendFile(path.join(webDirectory, 'style.css')));
 app.get('/script.js', (req, res) => res.sendFile(path.join(webDirectory, 'script.js')));
+app.get('/api/games', async (req, res) => {
+  const { page, search = '', genre = '' } = req.query;
+  const where = {};
+  if (typeof search !== 'string' || typeof genre !== 'string') {
+    return res.status(400).json({ error: 'Некорректный фильтр' });
+  }
+  if (genre) where.genre = genre;
+  if (search.trim()) {
+    const text = search.trim().replace(/[\\%_]/g, '\\$&');
+    where.name = { [Op.iLike]: `%${text}%` };
+  }
+  if (page === undefined) {
+    return res.json(await Game.findAll({ where, order: [['id', 'ASC']] }));
+  }
+  const limit = 8;
+  const offset = (Number(page) - 1) * limit;
+  if (!Number.isSafeInteger(offset) || offset < 0 || !Number.isInteger(Number(page))) {
+    return res.status(400).json({ error: 'Некорректный номер страницы' });
+  }
+  const { rows, count } = await Game.findAndCountAll({
+    where, limit, offset, order: [['id', 'DESC']]
+  });
+  res.json({ games: rows, total: count, pages: Math.ceil(count / limit) });
+});
 
 app.get('/games', async (req, res) => {
   const games = await Game.findAll({ order: [['id', 'ASC']] });
