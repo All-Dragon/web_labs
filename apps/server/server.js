@@ -21,15 +21,12 @@ function parseGameId(req, res, next) {
 
 function gameInput(body = {}) {
   return Object.fromEntries(
-    gameFields
-      .filter((field) => body[field] !== undefined)
-      .map((field) => [field, body[field]])
+    gameFields.filter(field => body[field] !== undefined).map(field => [field, body[field]])
   );
 }
 
-app.get('/', (req, res) => res.sendFile(path.join(webDirectory, 'index.html')));
-app.get('/style.css', (req, res) => res.sendFile(path.join(webDirectory, 'style.css')));
-app.get('/script.js', (req, res) => res.sendFile(path.join(webDirectory, 'script.js')));
+app.use(express.static(webDirectory));
+
 app.get('/api/games', async (req, res) => {
   const { page, search = '', genre = '' } = req.query;
   const where = {};
@@ -50,7 +47,10 @@ app.get('/api/games', async (req, res) => {
     return res.status(400).json({ error: 'Некорректный номер страницы' });
   }
   const { rows, count } = await Game.findAndCountAll({
-    where, limit, offset, order: [['id', 'DESC']]
+    where,
+    limit,
+    offset,
+    order: [['id', 'DESC']]
   });
   res.json({ games: rows, total: count, pages: Math.ceil(count / limit) });
 });
@@ -88,17 +88,19 @@ app.delete('/games/:id', parseGameId, async (req, res) => {
 });
 
 app.use((error, req, res, next) => {
+  if (res.headersSent) return next(error);
   if (error.name === 'SequelizeValidationError' || error.name === 'SequelizeUniqueConstraintError') {
-    return res.status(400).json({ error: error.errors.map((item) => item.message) });
+    return res.status(400).json({ error: error.errors.map(item => item.message) });
   }
 
   console.error(error);
   res.status(500).json({ error: 'Ошибка сервера' });
 });
 
-sequelize.authenticate()
+sequelize
+  .authenticate()
   .then(() => app.listen(port, () => console.log(`Сервер запущен: http://localhost:${port}`)))
-  .catch((error) => {
+  .catch(error => {
     console.error('Нет подключения к PostgreSQL:', error.message);
     process.exitCode = 1;
   });
